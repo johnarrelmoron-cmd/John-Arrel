@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harley-Davidson Website Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- GLOBAL STYLE RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* --- BLACK UTILITY BAR --- */
+        .utility-bar {
+            background-color: #000000;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .utility-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .utility-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- MAIN HEADER NAVIGATION --- */
+        .main-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            position: relative;
+            z-index: 999;
+        }
+
+        .header-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 46px;
+            width: auto;
+            display: block;
+        }
+
+        /* Nav Links Structures */
+        .main-nav {
+            height: 100%;
+        }
+
+        .main-nav > ul {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item > a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        /* Hover State: Nagiging black background kapag tinapat ang mouse */
+        .nav-item:hover > a {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* Right Side Actions (Search & Profile) */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            width: 220px;
+            height: 38px;
+            border: 1px solid #a6a6a6;
+            padding: 0 10px 0 38px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box .fa-magnifying-glass {
+            position: absolute;
+            left: 12px;
+            color: #000000;
+            font-size: 14px;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .profile-btn i {
+            font-size: 18px;
+            color: #000000;
+        }
+
+        .profile-btn span {
+            font-size: 11px;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        /* --- MEGA MENU DROPDOWNS --- */
+        .mega-menu {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: #f6f6f6; /* Kulay gray na background sa screenshot */
+            border-bottom: 1px solid #dcdcdc;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            padding: 40px;
+            display: none; /* Nakatago default */
+            justify-content: flex-start;
+            z-index: 998;
+        }
+
+        /* CSS Trigger para lumabas ang menu sa hover */
+        .nav-item:hover .mega-menu {
+            display: flex;
+        }
+
+        /* Columns Grid ng Dropdowns */
+        .menu-column {
+            min-width: 260px;
+            padding-right: 40px;
+        }
+
+        .menu-column ul {
+            list-style: none;
+        }
+
+        .menu-column ul li {
+            margin-bottom: 14px;
+        }
+
+        .menu-column ul li a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .menu-column ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Special Highlights para sa Sidebar Bold Links */
+        .bold-link {
+            font-weight: 800 !important;
+            text-transform: uppercase;
+            font-size: 15px !important;
+            display: block;
+        }
+
+        .menu-divider {
+            border: none;
+            border-top: 1px solid #d0d0d0;
+            margin: 14px 0;
+        }
+
+        .shop-all-link {
+            font-weight: 700 !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Parts Section Year/Model Selectors */
+        .parts-filter-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+            width: 100%;
+        }
+        .parts-filter-row h3 {
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .parts-filter-row select {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            border: 1px solid #a6a6a6;
+            width: 160px;
+            background: #ffffff;
+        }
+        .parts-filter-row a {
+            font-size: 13px;
+            color: #333333;
+            font-weight: bold;
+        }
+
+        /* --- MAIN BODY PAGE CONTENT --- */
+        .content-wrapper {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .page-title {
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 35px;
+        }
+
+        /* FILTER CONTROLS BAR */
+        .filter-controls {
+            display: flex;
+            align-items: stretch;
+            gap: 40px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .filter-label {
+            font-size: 16px;
+            color: #000000;
+            margin-right: 8px;
+        }
+
+        .year-btn {
+            background-color: #f5f5f5;
+            color: #000000;
+            border: none;
+            height: 48px;
+            padding: 0 24px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .year-btn.active {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .category-tabs {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .tab-item {
+            text-decoration: none;
+            color: #333333;
+            font-size: 16px;
+            font-weight: 400;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            border-bottom: 4px solid transparent;
+        }
+
+        .tab-item.active {
+            color: #000000;
+            font-weight: 700;
+            border-bottom: 4px solid #ff5a00; /* Kulay Orange na linya mula sa site */
+        }
+
+        /* CATEGORY TITLE & SUMMARY */
+        .category-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 40px;
+            margin-bottom: 45px;
+        }
+
+        .category-title {
+            font-size: 56px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero-right {
+            max-width: 580px;
+        }
+
+        .category-description {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #000000;
+            margin-bottom: 24px;
+        }
+
+        .explore-btn {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* CARDS GRID SYSTEM */
+        .bike-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .bike-card {
+            background-color: #f8f8f8;
+            height: 420px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            padding-bottom: 20px;
+        }
+
+        .bike-card img {
+            max-width: 90%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="utility-bar">
+        <div class="utility-links">
+            <a href="#">Learn to Ride</a>
+            <a href="#">Dealer Locator</a>
+            <a href="#">Test Ride <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 12px;"></i></a>
+            <a href="#">Asia Pacific Markets - English</a>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Harley-Davidson_logo.svg/1200px-Harley-Davidson_logo.svg.png" alt="Harley Logo">
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    
+                    <li class="nav-item">
+                        <a href="#">MOTORCYCLES</a>
+                        <div class="mega-menu" style="background-color: #f6f6f6;">
+                            <div class="menu-column" style="background: #ffffff; margin: -40px 40px -40px -40px; padding: 40px; width: 320px; border-right: 1px solid #e5e5e5; display: block;">
+                                <ul>
+                                    <li><a href="#" class="bold-link" style="color: #000;">Motorcycles</a></li>
+                                    <li><a href="#" class="bold-link">Motorcycle Collections</a></li>
+                                    <li><a href="#" class="bold-link">Electric Vehicles</a></li>
+                                    <div class="menu-divider"></div>
+                                    <li><a href="#" class="shop-all-link">Shop All Bikes &rarr;</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#">PARTS</a>
+                        <div class="mega-menu" style="flex-direction: column;">
+                            <div class="parts-filter-row">
+                                <h3>Shop By Model</h3>
+                                <select><option>YEAR</option></select>
+                                <select><option>MODEL</option></select>
+                                <a href="#">Sign in to see saved Bikes</a>
+                            </div>
+                            <div style="display: flex; width: 100%;">
+                                <div class="menu-column">
+                                    <ul>
+                                        <li><a href="#">New Arrivals</a></li>
+                                        <li><a href="#">Audio & Electronics</a></li>
+                                        <li><a href="#">Bags, Luggage & Racks</a></li>
+                                        <li><a href="#">Batteries & Electrical</a></li>
+                                        <li><a href="#">Brakes & Suspension</a></li>
+                                        <li><a href="#">Custom Accessories & Trim</a></li>
+                                    </ul>
+                                </div>
+                                <div class="menu-column">
+                                    <ul>
+                                        <li><a href="#">Handlebars & Controls</a></li>
+                                        <li><a href="#">Instruments & Gauges</a></li>
+                                        <li><a href="#">Lighting</a></li>
+                                        <li><a href="#">Maintenance</a></li>
+                                        <li><a href="#">Mirrors</a></li>
+                                        <li><a href="#">Oil Change Kits</a></li>
+                                    </ul>
+                                </div>
+                                <div class="menu-column">
+                                    <ul>
+                                        <li><a href="#">Screamin' Eagle Performance</a></li>
+                                        <li><a href="#">Seats & Backrests</a></li>
+                                        <li><a href="#">Security & Storage</a></li>
+                                        <li><a href="#">Tires & Wheels</a></li>
+                                        <li><a href="#">Vehicle Protection</a></li>
+                                        <div class="menu-divider"></div>
+                                        <li><a href="#" class="shop-all-link">Shop All Parts &rarr;</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#">MENS</a>
+                        <div class="mega-menu">
+                            <div class="menu-column">
+                                <ul>
+                                    <li><a href="#">New Arrivals</a></li>
+                                    <li><a href="#">T-Shirts & Polos</a></li>
+                                    <li><a href="#">Button Downs, Flannels & Plaids</a></li>
+                                    <li><a href="#">Hoodies, Sweatshirts & Sweaters</a></li>
+                                    <li><a href="#">Casual Jackets</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-column">
+                                <ul>
+                                    <li><a href="#">Riding Gear</a></li>
+                                    <li><a href="#">Helmets</a></li>
+                                    <li><a href="#">Riding Jackets</a></li>
+                                    <li><a href="#">Leather Jackets</a></li>
+                                    <li><a href="#">Gloves</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-column">
+                                <ul>
+                                    <li><a href="#">Boots & Shoes</a></li>
+                                    <li><a href="#">Hats & Caps</a></li>
+                                    <li><a href="#">Sunglasses</a></li>
+                                    <div class="menu-divider"></div>
+                                    <li><a href="#" class="shop-all-link">Shop All Mens &rarr;</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#">WOMENS</a>
+                        <div class="mega-menu">
+                            <div class="menu-column">
+                                <ul>
+                                    <li><a href="#">New Arrivals</a></li>
+                                    <li><a href="#">Shirts, T-Shirts & Tanks</a></li>
+                                    <li><a href="#">Riding Gear</a></li>
+                                    <li><a href="#">Boots & Shoes</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-column">
+                                <ul>
+                                    <li><a href="#">Helmets</a></li>
+                                    <li><a href="#">Hoodies, Sweatshirts & Sweaters</a></li>
+                                    <li><a href="#">Riding Jackets</a></li>
+                                    <li><a href="#">Leather Jackets</a></li>
+                                </ul>
+                            </div>
+                            <div class="menu-column">
+                                <ul>
+                                    <li><a href="#">Hats & Caps</a></li>
+                                    <li><a href="#">Gloves</a></li>
+                                    <li><a href="#">Best Sellers</a></li>
+                                    <div class="menu-divider"></div>
+                                    <li><a href="#" class="shop-all-link">Shop All Womens &rarr;</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#">DISCOVER H-D</a>
+                        <div class="mega-menu" style="background-color: #f6f6f6;">
+                            <div class="menu-column" style="background: #ffffff; margin: -40px 40px -40px -40px; padding: 40px; width: 360px; border-right: 1px solid #e5e5e5;">
+                                <ul>
+                                    <li><a href="#" class="bold-link">Events</a></li>
+                                    <li><a href="#" class="bold-link">H-D Museum & Milwaukee</a></li>
+                                    <li><a href="#" class="bold-link">Riding Hub</a></li>
+                                    <li><a href="#" class="bold-link">Harley Owners Group</a></li>
+                                    <div class="menu-divider"></div>
+                                    <li><a href="#" class="shop-all-link">All Discover H-D &rarr;</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <button class="profile-btn">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Sign In</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <h1 class="page-title">ALL MOTORCYCLES</h1>
+
+        <div class="filter-controls">
+            <div class="filter-group">
+                <span class="filter-label">Model Year:</span>
+                <button class="year-btn active">2026</button>
+                <button class="year-btn">2025</button>
+            </div>
+
+            <div class="category-tabs">
+                <a href="#" class="tab-item active">Cruiser</a>
+                <a href="#" class="tab-item">Grand American Touring</a>
+                <a href="#" class="tab-item">Sport</a>
+                <a href="#" class="tab-item">Trike</a>
+                <a href="#" class="tab-item">Adventure Touring</a>
+            </div>
+        </div>
+
+        <section class="category-hero">
+            <div class="hero-left">
+                <h2 class="category-title">CRUISER</h2>
+            </div>
+            <div class="hero-right">
+                <p class="category-description">
+                    Timeless heritage meets cutting-edge performance. Greater power, sharper performance, and unmistakable style on any road.
+                </p>
+                <button class="explore-btn">
+                    Explore Cruisers <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section class="bike-grid">
+            <div class="bike-card">
+                <img src="https://streetglide.com/attachments/2024-harley-davidson-road-glide-base-model-billiard-gray-1-jpg.30752/" alt="Bike Card 1">
+            </div>
+            <div class="bike-card">
+                <img src="https://streetglide.com/attachments/2024-harley-davidson-road-glide-base-model-billiard-gray-1-jpg.30752/" alt="Bike Card 2">
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
